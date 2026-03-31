@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản lý sinh viên</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', Arial;
+  margin: 0;
+  background: #f4f6fb;
+  color: #333;
+}
+
+/* Banner */
+.banner {
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: white;
+  padding: 40px;
+  text-align: center;
+  border-radius: 0 0 25px 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.banner p {
+  margin: 5px 0 0;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: -20px;
+}
+
+.tab {
+  padding: 12px 25px;
+  border-radius: 12px;
+  background: #e0e7ff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.tab:hover {
+  background: #c7d2fe;
+}
+
+.tab.active {
+  background: #4f46e5;
+  color: white;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  margin-top: 25px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+/* Badge MSSV */
+.badge {
+  background: #eef2ff;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+  color: #4f46e5;
+}
+
+/* Profile */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Banner -->
+<div class="banner">
+  <h1>🎓 Quản lý sinh viên</h1>
+  <p>Student Management System</p>
+</div>
+
+<div class="container">
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="showPage('home')">🏠 Trang chủ</div>
+    <div class="tab" onclick="showPage('profile')">👤 Thông tin cá nhân</div>
+  </div>
+
+  <!-- HOME -->
+  <div id="home">
+    <!-- Table -->
+    <div class="card">
+      <h3>📋 Danh sách sinh viên</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Họ tên</th>
+            <th>MSSV</th>
+            <th>Lớp</th>
+          </tr>
+        </thead>
+        <tbody id="list">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="profile" class="hidden">
+    <div class="card">
+      <div class="profile">
+        <div class="avatar" id="avatar">Đ</div>
+        <div>
+          <h3 id="pName">Đoàn Mạnh Hùng</h3>
+          <p><b>MSSV:</b> <span id="pMssv">2251220180</span></p>
+          <p><b>Lớp:</b> <span id="pClass">22CT3</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let students = [
+  {name:"Đoàn Mạnh Hùng", mssv:"2251220180", class:"22CT3"},
+];
+
+function render() {
+  let html = "";
+  students.forEach(s => {
+    html += `
+      <tr onclick="viewProfile('${s.name}','${s.mssv}','${s.class}')">
+        <td>${s.name}</td>
+        <td><span class="badge">${s.mssv}</span></td>
+        <td>${s.class}</td>
+      </tr>
+    `;
+  });
+  document.getElementById("list").innerHTML = html;
+}
+
+function showPage(page) {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("profile").classList.add("hidden");
+
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+
+  if(page === "home"){
+    document.getElementById("home").classList.remove("hidden");
+    document.querySelectorAll(".tab")[0].classList.add("active");
+  } else {
+    document.getElementById("profile").classList.remove("hidden");
+    document.querySelectorAll(".tab")[1].classList.add("active");
+  }
+}
+
+function viewProfile(name, mssv, cls){
+  showPage('profile');
+
+  document.getElementById("pName").innerText = name;
+  document.getElementById("pMssv").innerText = mssv;
+  document.getElementById("pClass").innerText = cls;
+  document.getElementById("avatar").innerText = name.charAt(0);
+}
+
+render();
+</script>
+
+</body>
+</html>
